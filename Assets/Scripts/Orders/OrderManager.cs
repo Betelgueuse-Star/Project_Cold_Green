@@ -16,6 +16,7 @@ public class OrderManager : MonoBehaviour
         public RequirementProgress[] RequirementProgress;
     }
 
+    public event Action OnOrderCompleted;
     public event Action OnOrderChanged;
     public event Action OnOrderProgressChanged;
 
@@ -169,6 +170,7 @@ public class OrderManager : MonoBehaviour
         return true;
     }
 
+
     private void CompleteOrder()
     {
         ActiveOrder completedOrder = activeOrders[activeOrderIndex];
@@ -176,6 +178,9 @@ public class OrderManager : MonoBehaviour
         Debug.Log("PEDIDO COMPLETO!");
 
         currencyManager.AddCurrency(completedOrder.Order.RewardAmount);
+
+        // dispara o som global quando um pedido é concluído
+        OnOrderCompleted?.Invoke();
 
         activeOrders.RemoveAt(activeOrderIndex);
 
@@ -192,6 +197,7 @@ public class OrderManager : MonoBehaviour
 
         OnOrderChanged?.Invoke();
     }
+
 
     //troca o pedido atual com o proxmimo pedido ativo na lista de pedidos ativos, caso não haja pedidos ativos, ele não fará nada
     public void SwitchActiveOrder()

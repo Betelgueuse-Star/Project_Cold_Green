@@ -342,7 +342,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 802d20b3e7e581347936ae41dd6fb51b, type: 2}
+  - {fileID: 2100000, guid: ca0f900fee0521a47957cdf6e4df8531, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1376,6 +1376,8 @@ MonoBehaviour:
   growSound: {fileID: 11400000, guid: 0f12e7c1f6941134e95b667f3c7e2d1f, type: 2}
   readySound: {fileID: 11400000, guid: aaebf138301444544a3f4d9b7301d35f, type: 2}
   harvestSound: {fileID: 11400000, guid: 4347b7155c91df144bb8b93f4376cbe9, type: 2}
+  wateringSound: {fileID: 11400000, guid: 99cd835421b956e4c802e3279cf84800, type: 2}
+  shovelSound: {fileID: 11400000, guid: e41da89901e40b3468f74dc8c944532f, type: 2}
   runningLoop: {fileID: 0}
 --- !u!1 &5347480791549163197
 GameObject:

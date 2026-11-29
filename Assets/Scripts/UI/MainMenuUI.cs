@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -5,7 +6,11 @@ using UnityEngine.UI;
 public class MainMenuUI : MonoBehaviour
 {
     //[SerializeField] private GameObject creditMenu;
+    [SerializeField] private GameObject howToPlayPanel;
+
     [SerializeField] private Button playButton;
+    [SerializeField] private Button howToPlayButton;
+    [SerializeField] private Button closeHowToPlayButton;
     [SerializeField] private Button quitButton;
     //[SerializeField] private Button creditsButton;
     //[SerializeField] private Button closeCreditsButton;
@@ -14,12 +19,24 @@ public class MainMenuUI : MonoBehaviour
     {
         //creditMenu.SetActive(false);
 
+        howToPlayPanel.SetActive(false);
+
         playButton.onClick.AddListener(() => //funcao anonima 
         {
-            Loader.Load(Loader.SceneName.Prototype);
+            Loader.Load(Loader.SceneName.GameScene);
         });
 
-        quitButton.onClick.AddListener(() => 
+        howToPlayButton.onClick.AddListener(() =>
+        {
+            howToPlayPanel.SetActive(true);
+        });
+
+        closeHowToPlayButton.onClick.AddListener(() =>
+        {
+            howToPlayPanel.SetActive(false);
+        });
+
+        quitButton.onClick.AddListener(() =>
         {
             Application.Quit();
         });
@@ -45,9 +62,10 @@ public class MainMenuUI : MonoBehaviour
     private void OnDestroy()
     {
         playButton.onClick.RemoveAllListeners();
+        howToPlayButton.onClick.RemoveAllListeners();
+        closeHowToPlayButton.onClick.RemoveAllListeners();
         quitButton.onClick.RemoveAllListeners();
         //creditsButton.onClick.RemoveAllListeners();
         //closeCreditsButton.onClick.RemoveAllListeners();
     }
 }
-

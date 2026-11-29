@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shoutdown_Sound
   m_EditorClassIdentifier: Assembly-CSharp::SoundSO
   clips:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: f5b3288ce46ecc747a9d3eeb88f7248e, type: 3}
   volume: 0.914
   pitchRange: {x: 0.9, y: 1.1}
   mixerGroup: {fileID: -5752386656449390420, guid: 6172193cbbf15d94d8c9c7f3d9cff331, type: 2}

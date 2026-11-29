@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boot_Sound
   m_EditorClassIdentifier: Assembly-CSharp::SoundSO
   clips:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 8e45e1035d0d719489aceb998ba8e0f8, type: 3}
   volume: 0.914
   pitchRange: {x: 0.9, y: 1.1}
   mixerGroup: {fileID: -5752386656449390420, guid: 6172193cbbf15d94d8c9c7f3d9cff331, type: 2}

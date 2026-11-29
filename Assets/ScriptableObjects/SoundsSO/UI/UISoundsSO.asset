@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: UISoundsSO
   m_EditorClassIdentifier: Assembly-CSharp::UISoundsSO
   click: {fileID: 11400000, guid: c98a71eb10c52a943be092dc01cf704d, type: 2}
-  blocked: {fileID: 0}
+  actionBlocked: {fileID: 11400000, guid: 68dd7bf141ed4e24792e72da98b33904, type: 2}
   hover: {fileID: 0}
   confirm: {fileID: 0}

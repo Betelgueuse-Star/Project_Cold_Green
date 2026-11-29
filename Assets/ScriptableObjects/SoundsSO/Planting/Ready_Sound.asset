@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ready_Sound
   m_EditorClassIdentifier: Assembly-CSharp::SoundSO
   clips:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 458e9b3193a887046ab152b19cebe19a, type: 3}
   volume: 0.914
   pitchRange: {x: 0.9, y: 1.1}
   mixerGroup: {fileID: -5752386656449390420, guid: 6172193cbbf15d94d8c9c7f3d9cff331, type: 2}

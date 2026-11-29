@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemTypeSO
   itemPrefab: {fileID: 7477153064336350014, guid: 0e012da50776830429f941e55ec72162, type: 3}
   itemName: Auracaria Seed
-  itemPrice: 0
+  itemPrice: 12

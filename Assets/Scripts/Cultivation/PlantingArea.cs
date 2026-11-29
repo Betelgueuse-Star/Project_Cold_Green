@@ -6,6 +6,8 @@ public class PlantingArea : MonoBehaviour, IInteractable, IConditionalInteractab
 {
     public event Action<PlantGrowthState> StateChanged;
     public event Action PlantHarvested;
+    public event Action PlantWatered;
+    public event Action AreaClearedWithShovel;
 
     private const int GrowthStageCount = 3; //quantidade de estágios com espera (Seed, Germinating e Growing).
 
@@ -298,6 +300,9 @@ public class PlantingArea : MonoBehaviour, IInteractable, IConditionalInteractab
             case InteractionType.RemoveAll:
                 // FUTURO (animação): player.CurrentTool.PlayUse();
                 RemoveEverything();
+
+                // avisa quando a área é limpa usando a pá
+                AreaClearedWithShovel?.Invoke();
                 break;
 
             case InteractionType.Water:
@@ -310,14 +315,24 @@ public class PlantingArea : MonoBehaviour, IInteractable, IConditionalInteractab
                 break;
         }
     }
+
     public void AddPlantWater(WateringCan wateringCan)
     {
-        currentWater += wateringCan.GetAndRemoveWater(wateringCan.WaterAmount);
+        float waterGiven = wateringCan.GetAndRemoveWater(wateringCan.WaterAmount);
+
+        if (waterGiven <= 0f)
+            return;
+
+        currentWater += waterGiven;
 
         plantingAVisual.UpdateWaterText(currentWater);
         Debug.Log($"Água adicionada à planta. Água atual: {currentWater}");
 
+        // avisa quando a planta realmente recebe água
+        PlantWatered?.Invoke();
+
         if (waitingForWater) // Checa se a planta estava esperando por água, e se sim, reavalia o estágio
             EvaluateStage();
     }
+
 }

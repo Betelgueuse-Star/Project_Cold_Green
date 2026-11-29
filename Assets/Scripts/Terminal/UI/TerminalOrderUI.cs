@@ -37,10 +37,7 @@ public class TerminalOrderUI : MonoBehaviour
         if (order == null)
             return;
 
-        GameObject orderObject = Instantiate(
-            orderPrefab,
-            ordersContainer
-        );
+        GameObject orderObject = Instantiate(orderPrefab, ordersContainer, false);
 
         OrderUI orderUI = orderObject.GetComponent<OrderUI>();
 
@@ -52,10 +49,7 @@ public class TerminalOrderUI : MonoBehaviour
 
         foreach (OrderRequirement requirement in order.Requirements)
         {
-            GameObject requirementObject = Instantiate(
-                requirementPrefab,
-                orderUI.RequirementsContainer
-            );
+            GameObject requirementObject = Instantiate(requirementPrefab, orderUI.RequirementsContainer, false);
 
             OrderRequirementUI requirementUI =
                 requirementObject.GetComponent<OrderRequirementUI>();
@@ -78,7 +72,12 @@ public class TerminalOrderUI : MonoBehaviour
     {
         for (int i = ordersContainer.childCount - 1; i >= 0; i--)
         {
-            Destroy(ordersContainer.GetChild(i).gameObject);
+            GameObject child = ordersContainer.GetChild(i).gameObject;
+
+            // Desativa antes de destruir: o Destroy só acontece no fim do frame,
+            // e o Layout Group ignora filhos inativos, evitando um frame com cards duplicados.
+            child.SetActive(false);
+            Destroy(child);
         }
     }
 

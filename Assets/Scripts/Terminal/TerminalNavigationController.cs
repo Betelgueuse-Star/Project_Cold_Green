@@ -1,16 +1,20 @@
+
 using System;
 using UnityEngine;
 
-// Controla as abas do terminal (monitor único): só uma aba fica visível por vez
-// e a troca é instantânea, sem câmera e sem animação.
-// Este script não sabe o que existe dentro de cada aba, ele só mostra e esconde os painéis.
+// Controla a navegação entre as abas do terminal.
+// Apenas uma aba fica visível por vez.
 public class TerminalNavigationController : MonoBehaviour
 {
-    [Header("Abas (a ordem aqui é o índice usado pelos botões)")]
+    [Header("Abas")]
     [SerializeField] private TerminalScreen[] screens;
 
     [Tooltip("Aba aberta na primeira vez que o terminal é usado")]
     [SerializeField] private int defaultScreenIndex;
+
+    [Header("Interface do Terminal")]
+    [SerializeField] private GameObject closeButton;
+    [SerializeField] private GameObject tabBar;
 
     private TerminalScreen visibleScreen;
     private int currentScreenIndex;
@@ -18,24 +22,29 @@ public class TerminalNavigationController : MonoBehaviour
 
     public int CurrentScreenIndex => currentScreenIndex;
 
-    // Disparado ao trocar de aba (útil para destacar o botão da aba atual na barra de abas).
+    // Disparado ao trocar de aba.
     public event Action<int> OnScreenChanged;
 
     private void Awake()
     {
-        currentScreenIndex = Mathf.Clamp(defaultScreenIndex, 0, Mathf.Max(0, screens.Length - 1));
+        currentScreenIndex = Mathf.Clamp(
+            defaultScreenIndex,
+            0,
+            Mathf.Max(0, screens.Length - 1)
+        );
 
         // Começa com todas as abas fechadas.
-        // Não chama Hide() porque essas abas nunca foram mostradas (não houve OnShow).
         for (int i = 0; i < screens.Length; i++)
         {
             if (screens[i] != null)
                 screens[i].gameObject.SetActive(false);
         }
+
+        // Interface começa escondida.
+        SetTerminalUI(false);
     }
 
-    // Chamado pelo TerminalModeController ao entrar no terminal.
-    // Reabre na última aba usada.
+    // Chamado ao entrar no terminal.
     public void EnterNavigation()
     {
         if (isOpen || screens.Length == 0)
@@ -43,11 +52,11 @@ public class TerminalNavigationController : MonoBehaviour
 
         isOpen = true;
 
+        SetTerminalUI(true);
         DisplayScreen(currentScreenIndex);
     }
 
-    // Chamado pelo TerminalModeController ao sair do terminal.
-    // O índice da aba atual é mantido para a próxima vez.
+    // Chamado ao sair do terminal.
     public void ExitNavigation()
     {
         if (!isOpen)
@@ -60,19 +69,33 @@ public class TerminalNavigationController : MonoBehaviour
             visibleScreen.Hide();
             visibleScreen = null;
         }
+
+        SetTerminalUI(false);
     }
 
-    // Chamado pelos botões da barra de abas (Button > OnClick, com o índice da aba como argumento).
-    // Também serve para abrir uma aba específica por código (ex.: notificação do chat).
+    // Controla a visibilidade dos elementos da interface.
+    private void SetTerminalUI(bool visible)
+    {
+        if (closeButton != null)
+            closeButton.SetActive(visible);
+
+        if (tabBar != null)
+            tabBar.SetActive(visible);
+    }
+
+    // Chamado pelos botões da barra de abas.
     public void ShowScreen(int index)
     {
         if (!IsValidIndex(index))
         {
-            Debug.LogWarning($"{name}: aba {index} inválida ou não configurada.", this);
+            Debug.LogWarning(
+                $"{name}: aba {index} inválida ou não configurada.",
+                this
+            );
             return;
         }
 
-        // Terminal fechado: só guarda qual aba deve abrir na próxima entrada.
+        // Terminal fechado: guarda a aba para a próxima entrada.
         if (!isOpen)
         {
             currentScreenIndex = index;
@@ -90,7 +113,7 @@ public class TerminalNavigationController : MonoBehaviour
         TerminalScreen target = screens[index];
         currentScreenIndex = index;
 
-        // Já é a aba visível: nada a fazer.
+        // Já é a aba visível.
         if (target == visibleScreen)
             return;
 
@@ -105,6 +128,8 @@ public class TerminalNavigationController : MonoBehaviour
 
     private bool IsValidIndex(int index)
     {
-        return index >= 0 && index < screens.Length && screens[index] != null;
+        return index >= 0 &&
+               index < screens.Length &&
+               screens[index] != null;
     }
 }

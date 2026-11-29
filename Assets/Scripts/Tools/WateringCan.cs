@@ -5,6 +5,7 @@ using System;
 
 public class WateringCan : Tool
 {
+    public event Action WaterRefilled;
     public override ToolType Type => ToolType.WateringCan;
 
     [Header("Água")]
@@ -42,6 +43,7 @@ public class WateringCan : Tool
         // WaterChanged?.Invoke(currentWater, maxWater);
     }
 
+
     public void FillFromTank(WaterTank tank)
     {
         float missingWater = maxWater - currentWater;
@@ -51,6 +53,13 @@ public class WateringCan : Tool
 
         float waterReceived = tank.TakeWater(missingWater);
 
+        if (waterReceived <= 0f)
+            return;
+
         AddWater(waterReceived);
+
+        // avisa quando o regador realmente recebe água
+        WaterRefilled?.Invoke();
     }
+
 }

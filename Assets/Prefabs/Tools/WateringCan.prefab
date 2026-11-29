@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5743291762364398229}
   m_Layer: 0
-  m_Name: WateringCan (1)
+  m_Name: HeldVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,7 +136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 500832133460053342}
   m_Layer: 0
-  m_Name: WateringCan
+  m_Name: WorldVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -446,6 +446,7 @@ GameObject:
   - component: {fileID: 3858433645638000695}
   - component: {fileID: 2672430582921534316}
   - component: {fileID: 4193341219828664316}
+  - component: {fileID: 3610799690362861829}
   m_Layer: 0
   m_Name: WateringCan
   m_TagString: Untagged
@@ -580,6 +581,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.31886083, y: 0.47333485, z: 0.40185064}
   m_Center: {x: -0.020816922, y: 0.2471152, z: 0.0075283647}
+--- !u!114 &3610799690362861829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2755817392209486995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87722aa6dc5163943b2fbb28bb118d65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WateringCanAudio
+  wateringCan: {fileID: 2672430582921534316}
+  refillSound: {fileID: 11400000, guid: 555e8c7b921c367419b9c430c6650b85, type: 2}
 --- !u!1 &5049350899065558865
 GameObject:
   m_ObjectHideFlags: 0
